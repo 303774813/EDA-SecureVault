@@ -1,10 +1,12 @@
-
+<!-- ============================================================
+     privacy.html  —  EDA SecureVault 隐私政策（英/中/德 三语）
+     ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="EDA SecureVault Privacy Policy">
+<meta name="description" content="EDA SecureVault Privacy Policy — local encryption, no data collection.">
 <title>Privacy Policy — EDA SecureVault</title>
 <style>
 *{box-sizing:border-box}
@@ -14,54 +16,121 @@ a{color:#82b5ff}
 h1{font-size:38px;line-height:1.2}
 h2{font-size:21px;margin-top:32px}
 p,li{color:#b9c5d8}
-header{border-bottom:1px solid #26344c;padding:20px 24px}
+header{border-bottom:1px solid #26344c;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 header a{text-decoration:none;font-weight:bold}
+.lang{background:#17243a;border:1px solid #2a3c59;color:#fff;padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:600;min-width:64px}
 footer{border-top:1px solid #26344c;margin-top:60px;padding:24px;color:#8291a9;text-align:center}
 </style>
 </head>
 <body>
 <header>
-<a href="index.html">← EDA SecureVault</a>
+  <a href="index.html">← EDA SecureVault</a>
+  <button class="lang" id="langBtn" type="button">中文</button>
 </header>
 
 <main>
-<h1>Privacy Policy</h1>
-<p>Last updated: December 1, 2026</p>
+<h1 data-en="Privacy Policy" data-zh="隐私政策" data-de="Datenschutzerklärung">Privacy Policy</h1>
+<p data-en="Last updated: December 1, 2026" data-zh="最后更新：2026 年 12 月 1 日" data-de="Zuletzt aktualisiert: 1. Dezember 2026">Last updated: December 1, 2026</p>
 
-<p>EDA SecureVault ("the App") is a macOS application designed to help users protect their private files. We respect your privacy and aim to minimize the collection of personal information.</p>
+<p data-en="EDA SecureVault (&quot;the App&quot;) is a macOS application designed to help users protect their private files. We respect your privacy and aim to minimize the collection of personal information."
+   data-zh="EDA SecureVault（“本应用”）是一款 macOS 应用，旨在帮助用户保护私密文件。我们尊重你的隐私，并尽量减少个人信息的收集。"
+   data-de="EDA SecureVault („die App“) ist eine macOS-Anwendung, die Benutzern hilft, ihre privaten Dateien zu schützen. Wir respektieren deine Privatsphäre und minimieren die Erhebung personenbezogener Daten.">
+   EDA SecureVault ("the App") is a macOS application designed to help users protect their private files. We respect your privacy and aim to minimize the collection of personal information.
+</p>
 
-<h2>1. Local File Processing</h2>
-<p>EDA SecureVault is designed to encrypt and decrypt your files locally on your Mac. Your vault contents are not uploaded to a cloud storage server operated by the developer.</p>
+<h2 data-en="1. Local File Processing" data-zh="1. 本地文件处理" data-de="1. Lokale Dateiverarbeitung">1. Local File Processing</h2>
+<p data-en="EDA SecureVault is designed to encrypt and decrypt your files locally on your Mac. All encryption and decryption operations are performed locally in your device's memory. Your vault contents are not uploaded to a cloud storage server operated by the developer."
+   data-zh="EDA SecureVault 旨在 Mac 本地加密和解密你的文件。所有加密与解密操作均在设备本地内存中执行。你的保险箱内容不会上传到开发者运营的云存储服务器。"
+   data-de="EDA SecureVault wurde entwickelt, um deine Dateien lokal auf deinem Mac zu ver- und entschlüsseln. Alle Ver- und Entschlüsselungsvorgänge erfolgen lokal im Speicher deines Geräts. Deine Tresorinhalte werden nicht auf einen vom Entwickler betriebenen Cloud-Speicherserver hochgeladen.">
+   EDA SecureVault is designed to encrypt and decrypt your files locally on your Mac. All encryption and decryption operations are performed locally in your device's memory. Your vault contents are not uploaded to a cloud storage server operated by the developer.
+</p>
 
-<h2>2. Personal Information</h2>
-<p>The App does not require you to create an account with the developer to use its core file-vault functionality.</p>
-<p>If you contact us by email for technical support, we will receive the information you choose to include in your message, such as your email address and problem description.</p>
+<h2 data-en="2. Personal Information" data-zh="2. 个人信息" data-de="2. Personenbezogene Daten">2. Personal Information</h2>
+<p data-en="The App does not require you to create an account with the developer to use its core file-vault functionality. We do not collect, transmit, or store any of your files, passwords, or encryption keys."
+   data-zh="使用本应用的核心文件保险箱功能无需向开发者创建账户。我们不收集、传输或存储你的文件、密码或加密密钥。"
+   data-de="Die App erfordert kein Konto beim Entwickler, um die Kernfunktion des Dateitresors zu nutzen. Wir sammeln, übertragen oder speichern weder deine Dateien noch Passwörter oder Verschlüsselungsschlüssel.">
+   The App does not require you to create an account with the developer to use its core file-vault functionality. We do not collect, transmit, or store any of your files, passwords, or encryption keys.
+</p>
+<p data-en="If you contact us by email for technical support, we will receive the information you choose to include in your message, such as your email address and problem description."
+   data-zh="如果你通过电子邮件联系我们寻求技术支持，我们将收到你选择在邮件中包含的信息，例如你的电子邮件地址和问题描述。"
+   data-de="Wenn du uns per E-Mail für technischen Support kontaktierst, erhalten wir die Informationen, die du in deiner Nachricht angibst, wie z. B. deine E-Mail-Adresse und Problembeschreibung.">
+   If you contact us by email for technical support, we will receive the information you choose to include in your message, such as your email address and problem description.
+</p>
 
-<h2>3. Files and Encryption Keys</h2>
-<p>Your files, passwords and encryption-related information are managed locally by the App. You are responsible for keeping your passwords, recovery materials and backup copies secure.</p>
-<p>We cannot recover encrypted files if you lose the credentials or recovery information required to decrypt them.</p>
+<h2 data-en="3. Files and Encryption Keys" data-zh="3. 文件与加密密钥" data-de="3. Dateien und Verschlüsselungsschlüssel">3. Files and Encryption Keys</h2>
+<p data-en="Your files, passwords and encryption-related information are managed locally by the App. You are responsible for keeping your passwords, recovery materials and backup copies secure."
+   data-zh="你的文件、密码和加密相关信息均由本应用在本地管理。你有责任妥善保管密码、恢复材料和备份副本。"
+   data-de="Deine Dateien, Passwörter und verschlüsselungsbezogenen Informationen werden lokal von der App verwaltet. Du bist dafür verantwortlich, deine Passwörter, Wiederherstellungsmaterialien und Sicherungskopien sicher aufzubewahren.">
+   Your files, passwords and encryption-related information are managed locally by the App. You are responsible for keeping your passwords, recovery materials and backup copies secure.
+</p>
+<p data-en="We cannot recover encrypted files if you lose the credentials or recovery information required to decrypt them."
+   data-zh="如果你丢失了解密所需的凭据或恢复信息，我们无法恢复加密文件。"
+   data-de="Wir können verschlüsselte Dateien nicht wiederherstellen, wenn du die zum Entschlüsseln erforderlichen Zugangsdaten oder Wiederherstellungsinformationen verlierst.">
+   We cannot recover encrypted files if you lose the credentials or recovery information required to decrypt them.
+</p>
 
-<h2>4. Network Connections and Third-Party Services</h2>
-<p>The App is distributed through the Apple Mac App Store. Apple may process information in connection with App Store downloads, purchases, updates and payments under Apple's own privacy policy.</p>
-<p>This website may be hosted by a third-party hosting provider. That provider may process standard technical information, such as server logs and IP addresses, according to its own policies.</p>
+<h2 data-en="4. Network Connections and Third-Party Services" data-zh="4. 网络连接与第三方服务" data-de="4. Netzwerkverbindungen und Drittanbieterdienste">4. Network Connections and Third-Party Services</h2>
+<p data-en="The App is distributed through the Apple Mac App Store. Apple may process information in connection with App Store downloads, purchases, updates and payments under Apple's own privacy policy."
+   data-zh="本应用通过 Apple Mac App Store 分发。Apple 可能根据其自身的隐私政策处理与应用商店下载、购买、更新和支付相关的信息。"
+   data-de="Die App wird über den Apple Mac App Store vertrieben. Apple verarbeitet möglicherweise Informationen im Zusammenhang mit App-Store-Downloads, -Käufen, -Updates und -Zahlungen gemäß der eigenen Datenschutzerklärung von Apple.">
+   The App is distributed through the Apple Mac App Store. Apple may process information in connection with App Store downloads, purchases, updates and payments under Apple's own privacy policy.
+</p>
+<p data-en="This website may be hosted by a third-party hosting provider. That provider may process standard technical information, such as server logs and IP addresses, according to its own policies."
+   data-zh="本网站可能由第三方托管服务商托管。该服务商可能根据其自身政策处理标准技术信息，例如服务器日志和 IP 地址。"
+   data-de="Diese Website kann von einem Drittanbieter-Hostingdienst gehostet werden. Dieser Anbieter verarbeitet möglicherweise standardmäßige technische Informationen wie Server-Logs und IP-Adressen gemäß seinen eigenen Richtlinien.">
+   This website may be hosted by a third-party hosting provider. That provider may process standard technical information, such as server logs and IP addresses, according to its own policies.
+</p>
 
-<h2>5. Data Security</h2>
-<p>We recommend that you keep your Mac updated, use a strong password, and maintain independent backups of your encrypted vault files and recovery information.</p>
+<h2 data-en="5. Data Security" data-zh="5. 数据安全" data-de="5. Datensicherheit">5. Data Security</h2>
+<p data-en="We recommend that you keep your Mac updated, use a strong password, and maintain independent backups of your encrypted vault files and recovery information."
+   data-zh="我们建议你保持 Mac 系统更新、使用强密码，并为加密保险箱文件和恢复信息保留独立备份。"
+   data-de="Wir empfehlen, deinen Mac aktuell zu halten, ein starkes Passwort zu verwenden und unabhängige Backups deiner verschlüsselten Tresordateien und Wiederherstellungsinformationen aufzubewahren.">
+   We recommend that you keep your Mac updated, use a strong password, and maintain independent backups of your encrypted vault files and recovery information.
+</p>
 
-<h2>6. Children's Privacy</h2>
-<p>EDA SecureVault is not specifically directed at children. We do not knowingly collect personal information from children through the App.</p>
+<h2 data-en="6. Children's Privacy" data-zh="6. 儿童隐私" data-de="6. Datenschutz für Kinder">6. Children's Privacy</h2>
+<p data-en="EDA SecureVault is not specifically directed at children. We do not knowingly collect personal information from children through the App."
+   data-zh="EDA SecureVault 并非专门面向儿童。我们不会通过本应用有意收集儿童的个人信息。"
+   data-de="EDA SecureVault richtet sich nicht speziell an Kinder. Wir sammeln wissentlich keine personenbezogenen Daten von Kindern über die App.">
+   EDA SecureVault is not specifically directed at children. We do not knowingly collect personal information from children through the App.
+</p>
 
-<h2>7. Changes to This Policy</h2>
-<p>We may update this Privacy Policy from time to time. Any changes will be published on this page with an updated revision date.</p>
+<h2 data-en="7. Changes to This Policy" data-zh="7. 政策变更" data-de="7. Änderungen dieser Richtlinie">7. Changes to This Policy</h2>
+<p data-en="We may update this Privacy Policy from time to time. Any changes will be published on this page with an updated revision date."
+   data-zh="我们可能不时更新本隐私政策。任何变更都将发布在本页面上，并附上更新后的修订日期。"
+   data-de="Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Änderungen werden auf dieser Seite mit einem aktualisierten Revisionsdatum veröffentlicht.">
+   We may update this Privacy Policy from time to time. Any changes will be published on this page with an updated revision date.
+</p>
 
-<h2>8. Contact</h2>
-<p>If you have questions about this Privacy Policy, contact:</p>
+<h2 data-en="8. Contact" data-zh="8. 联系方式" data-de="8. Kontakt">8. Contact</h2>
+<p data-en="If you have questions about this Privacy Policy, contact:"
+   data-zh="如对本隐私政策有任何疑问，请联系："
+   data-de="Bei Fragen zu dieser Datenschutzerklärung kontaktiere:">
+   If you have questions about this Privacy Policy, contact:
+</p>
 <p><a href="mailto:wangchao1abc@163.com">wangchao1abc@163.com</a></p>
-
 </main>
 
 <footer>
 © 2026 EDA SecureVault
 </footer>
+
+<script>
+const LANGS=['en','zh','de'];
+const LABEL={en:'中文',zh:'Deutsch',de:'English'};
+const HTML_LANG={en:'en',zh:'zh-CN',de:'de'};
+const KEY='eda-lang';
+let lang=localStorage.getItem(KEY)||'en';
+if(!LANGS.includes(lang))lang='en';
+const btn=document.getElementById('langBtn');
+function apply(l){
+  lang=l;localStorage.setItem(KEY,l);document.documentElement.lang=HTML_LANG[l];
+  document.querySelectorAll('[data-en]').forEach(el=>{const v=el.dataset[l];if(v!==undefined)el.textContent=v;});
+  document.querySelectorAll('[data-en-html]').forEach(el=>{const v=el.dataset[l+'Html'];if(v!==undefined)el.innerHTML=v;});
+  btn.textContent=LABEL[l];
+}
+btn.addEventListener('click',()=>{const i=LANGS.indexOf(lang);apply(LANGS[(i+1)%LANGS.length]);});
+apply(lang);
+</script>
 </body>
 </html>
