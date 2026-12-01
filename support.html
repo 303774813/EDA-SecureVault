@@ -1,4 +1,6 @@
-
+<!-- ============================================================
+     support.html  —  EDA SecureVault 技术支持（英/中/德 三语）
+     ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +11,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#e8eef9;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{border-bottom:1px solid #26344c;padding:20px 24px}
+header{border-bottom:1px solid #26344c;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 header a{color:#9bc4ff;text-decoration:none;font-weight:bold}
 main{max-width:820px;margin:60px auto;padding:0 24px}
 h1{font-size:40px;line-height:1.2}
@@ -18,65 +20,127 @@ p,li{color:#b9c5d8}
 a{color:#82b5ff}
 .card{background:#121f34;border:1px solid #2a3c59;border-radius:16px;padding:24px;margin:22px 0}
 .button{display:inline-block;background:#397fe5;color:white;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:bold}
+.lang{background:#17243a;border:1px solid #2a3c59;color:#fff;padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:600;min-width:64px}
 footer{border-top:1px solid #26344c;margin-top:60px;padding:24px;color:#8291a9;text-align:center}
 </style>
 </head>
 <body>
 
 <header>
-<a href="index.html">← EDA SecureVault</a>
+  <a href="index.html">← EDA SecureVault</a>
+  <button class="lang" id="langBtn" type="button">中文</button>
 </header>
 
 <main>
-<h1>How can we help?</h1>
-<p>Welcome to EDA SecureVault Support. Find answers to common questions or contact us directly.</p>
+<h1 data-en="How can we help?" data-zh="我们能帮你什么？" data-de="Wie können wir helfen?">How can we help?</h1>
+<p data-en="Welcome to EDA SecureVault Support. Find answers to common questions or contact us directly."
+   data-zh="欢迎来到 EDA SecureVault 支持页面。查找常见问题解答，或直接联系我们。"
+   data-de="Willkommen beim EDA SecureVault Support. Finde Antworten auf häufige Fragen oder kontaktiere uns direkt.">
+   Welcome to EDA SecureVault Support. Find answers to common questions or contact us directly.
+</p>
 
 <div class="card">
-<h2>Contact Support</h2>
-<p>For technical questions, bug reports or suggestions, please email us.</p>
-<p><strong>Email:</strong> <a href="mailto:wangchao1abc@163.com">wangchao1abc@163.com</a></p>
-<a class="button" href="mailto:wangchao1abc@163.com?subject=EDA%20SecureVault%20Support">Email Support</a>
+<h2 data-en="Contact Support" data-zh="联系支持" data-de="Support kontaktieren">Contact Support</h2>
+<p data-en="For technical questions, bug reports or suggestions, please email us."
+   data-zh="如有技术问题、缺陷报告或建议，请发送电子邮件联系我们。"
+   data-de="Bei technischen Fragen, Fehlerberichten oder Anregungen schreibe uns bitte eine E-Mail.">
+   For technical questions, bug reports or suggestions, please email us.
+</p>
+<p><strong data-en="Email:" data-zh="邮箱：" data-de="E-Mail:">Email:</strong> <a href="mailto:wangchao1abc@163.com">wangchao1abc@163.com</a></p>
+<a class="button" href="mailto:wangchao1abc@163.com?subject=EDA%20SecureVault%20Support"
+   data-en="Email Support" data-zh="发送邮件" data-de="E-Mail-Support">Email Support</a>
 </div>
 
-<h2>Frequently Asked Questions</h2>
+<h2 data-en="Frequently Asked Questions" data-zh="常见问题" data-de="Häufig gestellte Fragen">Frequently Asked Questions</h2>
 
-<h3>1. Where are my encrypted files stored?</h3>
-<p>Your vault files are stored wherever you choose to save them, such as your Mac's local storage or an external drive.</p>
+<h3 data-en="1. Where are my encrypted files stored?" data-zh="1. 我的加密文件存储在哪里？" data-de="1. Wo werden meine verschlüsselten Dateien gespeichert?">1. Where are my encrypted files stored?</h3>
+<p data-en="All files are securely stored within your single .eda vault file. You can place this file on your Mac's local storage, an external drive, or even a cloud service. Even if your cloud provider is compromised, the contents of your vault remain private."
+   data-zh="所有文件都安全地存储在一个 .eda 保险箱文件中。你可以将该文件放在 Mac 本地存储、外置磁盘，甚至云服务上。即使云服务提供商被入侵，保险箱内容依然私密。"
+   data-de="Alle Dateien werden sicher in deiner einzelnen .eda-Tresordatei gespeichert. Du kannst diese Datei auf dem lokalen Speicher deines Macs, einem externen Laufwerk oder sogar einem Cloud-Dienst ablegen. Selbst wenn dein Cloud-Anbieter kompromittiert wird, bleiben die Inhalte deines Tresors privat.">
+   All files are securely stored within your single .eda vault file. You can place this file on your Mac's local storage, an external drive, or even a cloud service. Even if your cloud provider is compromised, the contents of your vault remain private.
+</p>
 
-<h3>2. What happens if I forget my password?</h3>
-<p>Your password and recovery information are essential for accessing encrypted data. Please keep them in a safe place. If you lose the required credentials, your files may be permanently inaccessible.</p>
+<h3 data-en="2. What happens if I forget my password?" data-zh="2. 如果我忘记密码会怎样？" data-de="2. Was passiert, wenn ich mein Passwort vergesse?">2. What happens if I forget my password?</h3>
+<p data-en="Your data cannot be recovered. We use true end-to-end encryption; the password is the only key to decrypt your data. We do not store your password, so if it is lost, the data is permanently inaccessible. Please remember your password and back up your encryption key."
+   data-zh="数据将无法恢复。我们采用真正的端到端加密，密码是解密数据的唯一钥匙。我们不存储你的密码，一旦丢失，数据将永久无法访问。请牢记密码并备份加密密钥。"
+   data-de="Deine Daten können nicht wiederhergestellt werden. Wir nutzen echte Ende-zu-Ende-Verschlüsselung; das Passwort ist der einzige Schlüssel zum Entschlüsseln. Wir speichern dein Passwort nicht – bei Verlust sind die Daten dauerhaft unzugänglich. Merke dir dein Passwort und sichere deinen Verschlüsselungsschlüssel.">
+   Your data cannot be recovered. We use true end-to-end encryption; the password is the only key to decrypt your data. We do not store your password, so if it is lost, the data is permanently inaccessible. Please remember your password and back up your encryption key.
+</p>
 
-<h3>3. Can I move my vault to another Mac?</h3>
-<p>You can transfer your vault file to another Mac. Install EDA SecureVault on that Mac and follow the application's restore or import process using the required password and recovery information.</p>
+<h3 data-en="3. How do I restore my vault on a new Mac?" data-zh="3. 如何在新 Mac 上恢复保险箱？" data-de="3. Wie stelle ich meinen Tresor auf einem neuen Mac wieder her?">3. How do I restore my vault on a new Mac?</h3>
+<p data-en="1. Install EDA SecureVault on your new Mac. 2. Copy your .eda vault file to the new computer. 3. Use the &quot;Restore from Key&quot; feature, import your backup key file, and enter your password to mount the vault."
+   data-zh="1. 在新 Mac 上安装 EDA SecureVault。2. 将 .eda 保险箱文件复制到新电脑。3. 使用“从密钥恢复”功能，导入备份密钥文件并输入密码即可挂载保险箱。"
+   data-de="1. Installiere EDA SecureVault auf deinem neuen Mac. 2. Kopiere deine .eda-Tresordatei auf den neuen Computer. 3. Nutze die Funktion „Aus Schlüssel wiederherstellen“, importiere deine Backup-Schlüsseldatei und gib dein Passwort ein, um den Tresor einzubinden.">
+   1. Install EDA SecureVault on your new Mac. 2. Copy your .eda vault file to the new computer. 3. Use the "Restore from Key" feature, import your backup key file, and enter your password to mount the vault.
+</p>
 
-<h3>4. Can I store my vault on an external drive?</h3>
-<p>Where supported by your app version, you can store your vault file on an external drive. Always safely eject the drive and keep a separate backup.</p>
+<h3 data-en="4. Can I store my vault on an external drive?" data-zh="4. 我可以将保险箱存储在外置磁盘上吗？" data-de="4. Kann ich meinen Tresor auf einem externen Laufwerk speichern?">4. Can I store my vault on an external drive?</h3>
+<p data-en="Yes. Where supported by your app version, you can store your vault file on an external drive. Always safely eject the drive and keep a separate backup."
+   data-zh="可以。在你所用应用版本支持的范围内，可以将保险箱文件存储在外置磁盘上。请始终安全弹出磁盘，并保留独立备份。"
+   data-de="Ja. Im Rahmen der von deiner App-Version unterstützten Möglichkeiten kannst du deine Tresordatei auf einem externen Laufwerk speichern. Wirf das Laufwerk immer sicher aus und bewahre ein separates Backup auf.">
+   Yes. Where supported by your app version, you can store your vault file on an external drive. Always safely eject the drive and keep a separate backup.
+</p>
 
-<h3>5. Why can't I open a file?</h3>
-<p>Check that the vault is accessible, that you are using the correct password, and that the file format is supported by your version of the application.</p>
+<h3 data-en="5. Why can't I open a file?" data-zh="5. 为什么我无法打开文件？" data-de="5. Warum kann ich eine Datei nicht öffnen?">5. Why can't I open a file?</h3>
+<p data-en="Check that the vault is accessible, that you are using the correct password, and that the file format is supported by your version of the application."
+   data-zh="请检查保险箱是否可访问、是否使用了正确的密码，以及文件格式是否为你所用应用版本所支持。"
+   data-de="Prüfe, ob der Tresor zugänglich ist, ob du das richtige Passwort verwendest und ob das Dateiformat von deiner App-Version unterstützt wird.">
+   Check that the vault is accessible, that you are using the correct password, and that the file format is supported by your version of the application.
+</p>
 
-<h3>6. How do I report a bug?</h3>
-<p>Please email us with the following information:</p>
+<h3 data-en="6. How do I report a bug?" data-zh="6. 如何报告缺陷？" data-de="6. Wie melde ich einen Fehler?">6. How do I report a bug?</h3>
+<p data-en="Please email us with the following information:"
+   data-zh="请发送邮件并提供以下信息："
+   data-de="Bitte schreibe uns eine E-Mail mit folgenden Informationen:">
+   Please email us with the following information:
+</p>
 <ul>
-<li>Your macOS version</li>
-<li>Your EDA SecureVault version</li>
-<li>A description of the problem</li>
-<li>Steps to reproduce the issue</li>
-<li>A screenshot, if appropriate</li>
+  <li data-en="Your macOS version" data-zh="你的 macOS 版本" data-de="Deine macOS-Version">Your macOS version</li>
+  <li data-en="Your EDA SecureVault version" data-zh="你的 EDA SecureVault 版本" data-de="Deine EDA SecureVault-Version">Your EDA SecureVault version</li>
+  <li data-en="A description of the problem" data-zh="问题描述" data-de="Eine Beschreibung des Problems">A description of the problem</li>
+  <li data-en="Steps to reproduce the issue" data-zh="复现问题的步骤" data-de="Schritte zur Reproduktion des Problems">Steps to reproduce the issue</li>
+  <li data-en="A screenshot, if appropriate" data-zh="如适用，附上截图" data-de="Ein Screenshot, falls sinnvoll">A screenshot, if appropriate</li>
 </ul>
-<p><strong>Important:</strong> Never send your password, encryption keys, or private vault files by email.</p>
+<p><strong data-en="Important:" data-zh="重要提示：" data-de="Wichtig:">Important:</strong>
+   <span data-en="Never send your password, encryption keys, or private vault files by email."
+         data-zh="切勿通过电子邮件发送密码、加密密钥或私密保险箱文件。"
+         data-de="Sende niemals dein Passwort, deine Verschlüsselungsschlüssel oder private Tresordateien per E-Mail.">
+         Never send your password, encryption keys, or private vault files by email.
+   </span>
+</p>
 
 <div class="card">
-<h2>Still need help?</h2>
-<p>We welcome your feedback and suggestions.</p>
-<a class="button" href="mailto:wangchao1abc@163.com?subject=EDA%20SecureVault%20Feedback">Contact Us</a>
+<h2 data-en="Still need help?" data-zh="还需要帮助？" data-de="Brauchst du noch Hilfe?">Still need help?</h2>
+<p data-en="We welcome your feedback and suggestions."
+   data-zh="欢迎提供反馈与建议。"
+   data-de="Wir freuen uns über dein Feedback und deine Anregungen.">
+   We welcome your feedback and suggestions.
+</p>
+<a class="button" href="mailto:wangchao1abc@163.com?subject=EDA%20SecureVault%20Feedback"
+   data-en="Contact Us" data-zh="联系我们" data-de="Kontakt aufnehmen">Contact Us</a>
 </div>
-
 </main>
 
 <footer>
-© 2026 EDA SecureVault · <a href="privacy.html">Privacy Policy</a>
+© 2026 EDA SecureVault · <a href="privacy.html" data-en="Privacy Policy" data-zh="隐私政策" data-de="Datenschutzerklärung">Privacy Policy</a>
 </footer>
 
+<script>
+const LANGS=['en','zh','de'];
+const LABEL={en:'中文',zh:'Deutsch',de:'English'};
+const HTML_LANG={en:'en',zh:'zh-CN',de:'de'};
+const KEY='eda-lang';
+let lang=localStorage.getItem(KEY)||'en';
+if(!LANGS.includes(lang))lang='en';
+const btn=document.getElementById('langBtn');
+function apply(l){
+  lang=l;localStorage.setItem(KEY,l);document.documentElement.lang=HTML_LANG[l];
+  document.querySelectorAll('[data-en]').forEach(el=>{const v=el.dataset[l];if(v!==undefined)el.textContent=v;});
+  document.querySelectorAll('[data-en-html]').forEach(el=>{const v=el.dataset[l+'Html'];if(v!==undefined)el.innerHTML=v;});
+  btn.textContent=LABEL[l];
+}
+btn.addEventListener('click',()=>{const i=LANGS.indexOf(lang);apply(LANGS[(i+1)%LANGS.length]);});
+apply(lang);
+</script>
 </body>
 </html>
