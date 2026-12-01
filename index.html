@@ -491,8 +491,14 @@ footer{border-top:1px solid #ffffff16;padding:30px 0;color:var(--muted);font-siz
        data-de="Schütze deine persönlichen Fotos, Videos und Dokumente auf deinem Mac.">
       Protect your personal photos, videos and documents on your Mac.
     </p>
-    <a class="btn primary" href="https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12" target="_blank" rel="noopener"
-       data-en="View on the Mac App Store ↗" data-zh="在 Mac App Store 查看 ↗" data-de="Im Mac App Store ansehen ↗">View on the Mac App Store ↗</a>
+   <a class="btn primary" id="ctaBtn"
+      href="https://apps.apple.com/us/app/eda-securevault/id6446857256?mt=12"
+      target="_blank" rel="noopener"
+      data-en="View on the Mac App Store ↗"
+      data-zh="在 Mac App Store 查看 ↗"
+      data-de="Im Mac App Store ansehen ↗">
+     View on the Mac App Store ↗
+   </a>
   </div>
 </section>
 </main>
@@ -538,6 +544,16 @@ function applyLang(l){
   });
 
   btn.textContent = LABEL[l];
+  
+  const STORE_URL = {
+    en: 'https://apps.apple.com/us/app/eda-securevault/id6446857256?mt=12',
+    zh: 'https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12',
+    de: 'https://apps.apple.com/de/app/eda-securevault/id6446857256?mt=12'
+  };
+    // 新增：按语言切换 App Store 链接
+    const cta = document.getElementById('ctaBtn');
+    if (cta && STORE_URL[l]) cta.href = STORE_URL[l];
+  
 }
 
 btn.addEventListener('click', () => {
@@ -546,6 +562,17 @@ btn.addEventListener('click', () => {
 });
 
 applyLang(lang);
+
+const STORE_URL = {
+  en: 'https://apps.apple.com/us/app/eda-securevault/id6446857256?mt=12',
+  zh: 'https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12',
+  de: 'https://apps.apple.com/de/app/eda-securevault/id6446857256?mt=12'
+};
+
+// 在 apply(l) 函数末尾加上：
+const cta = document.getElementById('ctaBtn');
+if (cta && STORE_URL[l]) cta.href = STORE_URL[l];
+
 </script>
 </body>
 </html>
