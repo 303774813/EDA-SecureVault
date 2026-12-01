@@ -1,12 +1,14 @@
-
+<!-- ============================================================
+     index.html  —  EDA SecureVault 首页（英/中/德 三语）
+     ============================================================ -->
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="EDA SecureVault protects your private files on Mac with local encryption.">
+<meta name="description" content="EDA SecureVault protects your private files on Mac with local AES-256 encryption. One-time purchase, no subscription, no data collection.">
 <meta name="theme-color" content="#090e1b">
-<title>EDA SecureVault — Your Private Files, Protected</title>
+<title>EDA SecureVault — Your Private Files, Protected Locally</title>
 <style>
 :root {
   color-scheme: dark;
@@ -24,9 +26,9 @@ a{color:inherit;text-decoration:none}
 header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700}
 .brand img{width:38px;height:38px;object-fit:contain;border-radius:10px}
-.nav{display:flex;gap:26px;align-items:center;color:var(--muted);font-size:14px}
+.nav{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:14px}
 .nav a:hover{color:white}
-.lang{background:#17243a;border:1px solid var(--line);color:white;padding:8px 10px;border-radius:9px;cursor:pointer}
+.lang{background:#17243a;border:1px solid var(--line);color:white;padding:8px 10px;border-radius:9px;cursor:pointer;font-weight:600;min-width:64px}
 .hero{padding:94px 0 76px;display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#b9d5ff;background:#172b4c;border:1px solid #2b4a75;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.08em}
 .dot{width:7px;height:7px;background:#67dfbb;border-radius:50%}
@@ -80,14 +82,33 @@ section{padding:82px 0}
 .faq details{border-bottom:1px solid var(--line);padding:18px 2px}
 .faq summary{font-weight:700;cursor:pointer}
 .faq details p{color:var(--muted);margin:10px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+.step{position:relative;background:linear-gradient(145deg,#131e33,#0e1728);border:1px solid var(--line);border-radius:18px;padding:24px 20px 20px;counter-increment:step}
+.step:before{content:counter(step);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1b3558;color:#a9ceff;font-weight:800;font-size:15px;margin-bottom:14px}
+.step h3{margin:0 0 7px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:13px}
 footer{border-top:1px solid #ffffff16;padding:30px 0;color:var(--muted);font-size:13px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .footlinks{display:flex;gap:20px}
+.shot{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:0 0 16px 16px;
+}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shotcard{margin:0;background:linear-gradient(145deg,#131e33,#0e1728);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shotcard img{display:block;width:100%;height:auto}
+.shotcard figcaption{padding:14px 16px;font-size:13px;color:var(--muted)}
+@media(max-width:800px){.shots{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.shots{grid-template-columns:1fr}}
+
 @media(max-width:800px){
  .hero,.split{grid-template-columns:1fr}
  .hero{padding:62px 0}
  .visual{min-height:330px}
- .grid{grid-template-columns:1fr 1fr}
+ .grid,.steps{grid-template-columns:1fr 1fr}
  .nav{gap:12px}
 }
 @media(max-width:520px){
@@ -95,7 +116,7 @@ footer{border-top:1px solid #ffffff16;padding:30px 0;color:var(--muted);font-siz
  header{height:66px}
  .nav a{display:none}
  .hero{gap:30px}
- .grid{grid-template-columns:1fr}
+ .grid,.steps{grid-template-columns:1fr}
  .app{grid-template-columns:82px 1fr}
  .tiles{grid-template-columns:repeat(2,1fr)}
  .visual{padding:14px}
@@ -105,162 +126,383 @@ footer{border-top:1px solid #ffffff16;padding:30px 0;color:var(--muted);font-siz
 </head>
 <body>
 <header class="wrap">
-  <a class="brand" href="#">
+  <a class="brand" href="index.html">
     <img src="logo.png" alt="EDA SecureVault logo">
     <span>EDA SecureVault</span>
   </a>
   <nav class="nav">
-    <a href="#features">Features</a>
-    <a href="#privacy">Privacy</a>
-    <a href="#faq">FAQ</a>
-    <a href="support.html">Support</a>
+    <a href="#features" data-en="Features" data-zh="功能" data-de="Funktionen">Features</a>
+    <a href="#howto" data-en="How to Use" data-zh="使用指南" data-de="Anleitung">How to Use</a>
+    <a href="#privacy" data-en="Privacy" data-zh="隐私" data-de="Datenschutz">Privacy</a>
+    <a href="#faq" data-en="FAQ" data-zh="常见问题" data-de="FAQ">FAQ</a>
+    <a href="support.html" data-en="Support" data-zh="支持" data-de="Support">Support</a>
     <button class="lang" id="langBtn" type="button">中文</button>
   </nav>
 </header>
 
 <main>
+<!-- ===================== HERO ===================== -->
+
 <section class="hero wrap">
   <div>
     <div class="eyebrow">
       <span class="dot"></span>
-      <span data-en="PRIVATE FILE VAULT FOR MAC" data-zh="专为 Mac 打造的私密文件保险箱">PRIVATE FILE VAULT FOR MAC</span>
+      <span data-en="PRIVATE FILE VAULT FOR MAC" data-zh="专为 Mac 打造的私密文件保险箱" data-de="PRIVATER DATEITRESOR FÜR MAC">PRIVATE FILE VAULT FOR MAC</span>
     </div>
-    <h1 data-en-html="Your private files.<br><span>Protected locally.</span>" data-zh-html="你的私密文件，<br><span>只在本机安全保存。</span>">
+    <h1 data-en-html="Your private files.<br><span>Protected locally.</span>" data-zh-html="你的私密文件，<br><span>只在本机安全保存。</span>" data-de-html="Deine privaten Dateien.<br><span>Lokal geschützt.</span>">
       Your private files.<br><span>Protected locally.</span>
     </h1>
     <p class="lead"
-       data-en="Protect photos, videos, audio and documents with AES-256 encryption on your Mac. Keep control of your files — without uploading them to our servers."
-       data-zh="在 Mac 本地使用 AES-256 加密保护照片、视频、音频和文档。文件由你掌控，无需上传到我们的服务器。">
-      Protect photos, videos, audio and documents with AES-256 encryption on your Mac. Keep control of your files — without uploading them to our servers.
+       data-en="Protect photos, videos, audio and documents with military-grade AES-256 encryption on your Mac. All data is processed locally — never uploaded to any server. One-time purchase, no subscription."
+       data-zh="在 Mac 本地使用军用级 AES-256 加密保护照片、视频、音频和文档。所有数据均在本机处理，绝不上传到任何服务器。一次购买，无订阅。"
+       data-de="Schütze Fotos, Videos, Audio und Dokumente mit militärischer AES-256-Verschlüsselung auf deinem Mac. Alle Daten werden lokal verarbeitet – niemals auf einen Server hochgeladen. Einmalkauf, kein Abo.">
+      Protect photos, videos, audio and documents with military-grade AES-256 encryption on your Mac. All data is processed locally — never uploaded to any server. One-time purchase, no subscription.
     </p>
     <div class="actions">
       <a class="btn primary" href="https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12" target="_blank" rel="noopener"
-         data-en="Download on the Mac App Store ↗" data-zh="前往 Mac App Store 下载 ↗">Download on the Mac App Store ↗</a>
-      <a class="btn secondary" href="#features" data-en="Explore features" data-zh="了解功能">Explore features</a>
+         data-en="Download on the Mac App Store ↗" data-zh="前往 Mac App Store 下载 ↗" data-de="Im Mac App Store laden ↗">Download on the Mac App Store ↗</a>
+      <a class="btn secondary" href="#features" data-en="Explore features" data-zh="了解功能" data-de="Funktionen entdecken">Explore features</a>
     </div>
-    <div class="small" data-en="One-time purchase · No subscription · macOS app" data-zh="一次购买 · 无订阅 · macOS 应用">
-      One-time purchase · No subscription · macOS app
+    <div class="small" data-en="One-time purchase · No subscription · macOS app · No data collection" data-zh="一次购买 · 无订阅 · macOS 应用 · 不收集数据" data-de="Einmalkauf · Kein Abo · macOS-App · Keine Datenerfassung">
+      One-time purchase · No subscription · macOS app · No data collection
     </div>
   </div>
 
-  <div class="visual" aria-label="Illustrative SecureVault app interface">
-    <div class="window">
-      <div class="bar"><i></i><i></i><i></i></div>
-      <div class="app">
-        <aside class="side">
-          <b>SecureVault</b>
-          <div>▣ All Files</div><div>▧ Photos</div><div>▶ Videos</div>
-          <div>▤ Documents</div><div>☆ Favorites</div>
-        </aside>
-        <div class="files">
-          <h3>My Private Vault</h3>
-          <div class="tiles">
-            <div class="tile"><strong>▧</strong>Photos</div>
-            <div class="tile"><strong>▶</strong>Videos</div>
-            <div class="tile"><strong>▤</strong>Documents</div>
-            <div class="tile"><strong>♫</strong>Audio</div>
-            <div class="tile"><strong>⌕</strong>Search</div>
-            <div class="tile"><strong>⌑</strong>Vaults</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="locknote">✦ AES-256 encrypted</div>
+<div class="visual" aria-label="EDA SecureVault app interface">
+  <div class="window">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <img src="images/app-main.png"
+         alt="EDA SecureVault main window showing encrypted photos, videos and documents"
+         class="shot">
   </div>
+  <div class="locknote">✦ <span data-en="AES-256 encrypted" data-zh="AES-256 加密" data-de="AES-256 verschlüsselt">AES-256 encrypted</span></div>
+</div>
 </section>
 
+<!-- ===================== TRUST BAR ===================== -->
 <div class="trust">
   <div class="wrap trustrow">
-    <span><b class="check">✓</b> Local encryption</span>
-    <span><b class="check">✓</b> No cloud upload by the app</span>
-    <span><b class="check">✓</b> Multiple vaults</span>
-    <span><b class="check">✓</b> No subscription</span>
+    <span><b class="check">✓</b> <span data-en="End-to-end local encryption" data-zh="端到端本地加密" data-de="Ende-zu-Ende lokale Verschlüsselung">End-to-end local encryption</span></span>
+    <span><b class="check">✓</b> <span data-en="No cloud upload" data-zh="不上传云端" data-de="Kein Cloud-Upload">No cloud upload</span></span>
+    <span><b class="check">✓</b> <span data-en="Multiple vaults" data-zh="多个保险箱" data-de="Mehrere Tresore">Multiple vaults</span></span>
+    <span><b class="check">✓</b> <span data-en="Key export &amp; backup" data-zh="密钥导出与备份" data-de="Schlüsselexport &amp; Backup">Key export &amp; backup</span></span>
   </div>
 </div>
 
+<!-- ===================== FEATURES ===================== -->
 <section id="features" class="wrap">
   <div class="sectionhead">
-    <h2 data-en="Security without getting in your way" data-zh="安全保护，也可以简单顺手">Security without getting in your way</h2>
+    <h2 data-en="Security without getting in your way" data-zh="安全保护，也可以简单顺手" data-de="Sicherheit, die nicht im Weg steht">Security without getting in your way</h2>
     <p data-en="A private place for the files that matter, with convenient tools to browse and organize your encrypted content."
-       data-zh="为重要文件提供私密空间，同时方便地浏览、整理加密内容。">
+       data-zh="为重要文件提供私密空间，同时方便地浏览、整理加密内容。"
+       data-de="Ein privater Ort für wichtige Dateien – mit praktischen Werkzeugen zum Durchsuchen und Organisieren verschlüsselter Inhalte.">
       A private place for the files that matter, with convenient tools to browse and organize your encrypted content.
     </p>
   </div>
   <div class="grid">
-    <article class="card"><div class="icon">🔐</div><h3>AES-256 encryption</h3><p>Encrypt files locally on your Mac. Your files, passwords and keys are not uploaded to our servers.</p></article>
-    <article class="card"><div class="icon">▧</div><h3>Preview photos</h3><p>Browse image thumbnails and preview images inside your vault without manually exporting each file.</p></article>
-    <article class="card"><div class="icon">▶</div><h3>Play encrypted media</h3><p>Conveniently preview supported audio and video formats from your encrypted collection.</p></article>
-    <article class="card"><div class="icon">▤</div><h3>Organize your files</h3><p>Use notes, tags and metadata to keep your private content organized and easy to find.</p></article>
-    <article class="card"><div class="icon">▣</div><h3>Multiple vaults</h3><p>Create separate vault files for different collections, projects or purposes.</p></article>
-    <article class="card"><div class="icon">↗</div><h3>Key backup &amp; restore</h3><p>Export an encrypted key backup and use it with your password to restore access on another Mac.</p></article>
+    <article class="card">
+      <div class="icon">🔐</div>
+      <h3 data-en="AES-256 local encryption" data-zh="AES-256 本地加密" data-de="AES-256 lokale Verschlüsselung">AES-256 local encryption</h3>
+      <p data-en="All files are encrypted locally on your Mac using the AES-256 standard. Your files, passwords and keys never leave your device."
+         data-zh="所有文件均在 Mac 本地使用 AES-256 标准加密。文件、密码和密钥不会离开你的设备。"
+         data-de="Alle Dateien werden lokal auf deinem Mac mit dem AES-256-Standard verschlüsselt. Dateien, Passwörter und Schlüssel verlassen niemals dein Gerät.">
+         All files are encrypted locally on your Mac using the AES-256 standard. Your files, passwords and keys never leave your device.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">🖼️</div>
+      <h3 data-en="Real-time image preview" data-zh="实时图片预览" data-de="Echtzeit-Bildvorschau">Real-time image preview</h3>
+      <p data-en="View thumbnails and full-size images instantly without full decryption — security and convenience combined."
+         data-zh="无需完全解密即可即时查看缩略图和原图，安全与便捷兼得。"
+         data-de="Miniaturansichten und Bilder in voller Größe sofort anzeigen, ohne vollständige Entschlüsselung – Sicherheit und Komfort vereint.">
+         View thumbnails and full-size images instantly without full decryption — security and convenience combined.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">▶</div>
+      <h3 data-en="Pre-load video playback" data-zh="预加载视频播放" data-de="Vorab geladene Videowiedergabe">Pre-load video playback</h3>
+      <p data-en="Enjoy smooth playback of encrypted videos with pre-loading, no need to decrypt the entire file first."
+         data-zh="通过预加载流畅播放加密视频，无需先解密整个文件。"
+         data-de="Genieße flüssige Wiedergabe verschlüsselter Videos durch Vorabladen – ohne die gesamte Datei zuerst zu entschlüsseln.">
+         Enjoy smooth playback of encrypted videos with pre-loading, no need to decrypt the entire file first.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">🗂️</div>
+      <h3 data-en="Rich metadata &amp; organization" data-zh="丰富元数据与整理" data-de="Umfangreiche Metadaten &amp; Organisation">Rich metadata &amp; organization</h3>
+      <p data-en="Add notes, tags and extended information to your encrypted files for easy categorization and retrieval."
+         data-zh="为加密文件添加备注、标签和扩展信息，便于分类与查找。"
+         data-de="Füge Notizen, Tags und erweiterte Informationen zu verschlüsselten Dateien hinzu – für einfache Kategorisierung und Wiederauffindbarkeit.">
+         Add notes, tags and extended information to your encrypted files for easy categorization and retrieval.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">▣</div>
+      <h3 data-en="Multiple vaults" data-zh="多个保险箱" data-de="Mehrere Tresore">Multiple vaults</h3>
+      <p data-en="Create separate, independent encrypted vaults to organize files for different purposes, projects or collections."
+         data-zh="创建相互独立的加密保险箱，用于整理不同用途、项目或收藏的文件。"
+         data-de="Erstelle separate, unabhängige verschlüsselte Tresore für verschiedene Zwecke, Projekte oder Sammlungen.">
+         Create separate, independent encrypted vaults to organize files for different purposes, projects or collections.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">🔑</div>
+      <h3 data-en="Key export &amp; cross-device recovery" data-zh="密钥导出与跨设备恢复" data-de="Schlüsselexport &amp; geräteübergreifende Wiederherstellung">Key export &amp; cross-device recovery</h3>
+      <p data-en="Securely export an encrypted key backup. Restore your vault on a new Mac with your exported key and password — long-term access guaranteed."
+         data-zh="安全导出加密的密钥备份。使用导出的密钥和密码在新 Mac 上恢复保险箱，保障长期访问。"
+         data-de="Exportiere sicher ein verschlüsseltes Schlüssel-Backup. Stelle deinen Tresor auf einem neuen Mac mit exportiertem Schlüssel und Passwort wieder her – langfristiger Zugriff garantiert.">
+         Securely export an encrypted key backup. Restore your vault on a new Mac with your exported key and password — long-term access guaranteed.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">📦</div>
+      <h3 data-en="Multi-format support" data-zh="多格式支持" data-de="Unterstützung vieler Formate">Multi-format support</h3>
+      <p data-en="Securely store and manage a wide range of formats including JPG, PNG, MP4, MOV, MP3, WAV, PDF, TXT and more."
+         data-zh="安全存储和管理多种格式，包括 JPG、PNG、MP4、MOV、MP3、WAV、PDF、TXT 等。"
+         data-de="Speichere und verwalte sicher eine Vielzahl von Formaten, darunter JPG, PNG, MP4, MOV, MP3, WAV, PDF, TXT und mehr.">
+         Securely store and manage a wide range of formats including JPG, PNG, MP4, MOV, MP3, WAV, PDF, TXT and more.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">🛡️</div>
+      <h3 data-en="No subscription, no data collection" data-zh="无订阅，不收集数据" data-de="Kein Abo, keine Datenerfassung">No subscription, no data collection</h3>
+      <p data-en="One-time purchase — you pay once and own it for life. Respecting your privacy is our core principle."
+         data-zh="一次购买，终身拥有。尊重你的隐私是我们的核心原则。"
+         data-de="Einmalkauf – einmal zahlen, lebenslang nutzen. Deine Privatsphäre zu respektieren ist unser Kernprinzip.">
+         One-time purchase — you pay once and own it for life. Respecting your privacy is our core principle.
+      </p>
+    </article>
+    <article class="card">
+      <div class="icon">🔁</div>
+      <h3 data-en="Long-term maintenance commitment" data-zh="长期维护承诺" data-de="Langfristige Wartungszusage">Long-term maintenance commitment</h3>
+      <p data-en="We are committed to ongoing updates and support, ensuring compatibility with the latest macOS versions and continuous improvements."
+         data-zh="我们承诺持续更新与支持，确保兼容最新 macOS 版本并不断改进功能。"
+         data-de="Wir verpflichten uns zu laufenden Updates und Support, um Kompatibilität mit den neuesten macOS-Versionen und stetige Verbesserungen zu gewährleisten.">
+         We are committed to ongoing updates and support, ensuring compatibility with the latest macOS versions and continuous improvements.
+      </p>
+    </article>
+  </div>
+</section>
+<section id="screens" class="wrap">
+  <div class="sectionhead">
+    <h2 data-en="See it in action" data-zh="界面一览" data-de="In Aktion erleben">See it in action</h2>
+    <p data-en="Real screenshots from EDA SecureVault on macOS."
+       data-zh="来自 EDA SecureVault 在 macOS 上的真实截图。"
+       data-de="Echte Screenshots von EDA SecureVault unter macOS.">
+      Real screenshots from EDA SecureVault on macOS.
+    </p>
+  </div>
+  <div class="shots">
+    <figure class="shotcard">
+      <img src="images/shot-1.png"
+           alt="Encrypted vault browser"
+           data-en-alt="Encrypted vault browser" data-zh-alt="加密保险箱浏览" data-de-alt="Verschlüsselter Tresor-Browser">
+      <figcaption data-en="Multiple formats with instant preview"
+                  data-zh="多种格式，即时预览"
+                  data-de="Viele Formate mit Sofortvorschau">
+        Browse encrypted photos, videos and documents
+      </figcaption>
+    </figure>
+    <figure class="shotcard">
+      <img src="images/shot-2.png"
+           alt="Real-time image preview"
+           data-en-alt="Real-time image preview" data-zh-alt="实时图片预览" data-de-alt="Echtzeit-Bildvorschau">
+      <figcaption data-en="Embed tags & notes inside encrypted files"
+                  data-zh="在加密文件中嵌入标签与备注"
+                  data-de="Tags und Notizen in verschlüsselten Dateien einbetten">
+        Real-time image preview without full decryption
+      </figcaption>
+    </figure>
+    <figure class="shotcard">
+      <img src="images/shot-3.png"
+           alt="Key export and backup"
+           data-en-alt="Key export and backup" data-zh-alt="密钥导出与备份" data-de-alt="Schlüsselexport und Backup">
+      <figcaption data-en="Preview encrypted files on external drives"
+                  data-zh="预览外置磁盘上的加密文件"
+                  data-de="Verschlüsselte Dateien auf externen Laufwerken anzeigen">
+        Export and back up your encryption key
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ===================== HOW TO USE ===================== -->
+<section id="howto" class="wrap">
+  <div class="sectionhead">
+    <h2 data-en="Get started in four simple steps" data-zh="四步轻松开始" data-de="In vier einfachen Schritten starten">Get started in four simple steps</h2>
+    <p data-en="From download to your first encrypted vault — in just a few minutes."
+       data-zh="从下载到创建第一个加密保险箱，只需几分钟。"
+       data-de="Vom Download bis zum ersten verschlüsselten Tresor – in nur wenigen Minuten.">
+      From download to your first encrypted vault — in just a few minutes.
+    </p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <h3 data-en="Download &amp; install" data-zh="下载并安装" data-de="Herunterladen &amp; installieren">Download &amp; install</h3>
+      <p data-en="Get EDA SecureVault from the Mac App Store and install it on your Mac."
+         data-zh="从 Mac App Store 获取 EDA SecureVault 并安装到你的 Mac。"
+         data-de="Lade EDA SecureVault aus dem Mac App Store und installiere es auf deinem Mac.">
+         Get EDA SecureVault from the Mac App Store and install it on your Mac.
+      </p>
+    </div>
+    <div class="step">
+      <h3 data-en="Create a vault" data-zh="创建保险箱" data-de="Tresor erstellen">Create a vault</h3>
+      <p data-en="Open the app and create a new .eda vault file with a strong password."
+         data-zh="打开应用，使用强密码创建一个新的 .eda 保险箱文件。"
+         data-de="Öffne die App und erstelle eine neue .eda-Tresordatei mit einem starken Passwort.">
+         Open the app and create a new .eda vault file with a strong password.
+      </p>
+    </div>
+    <div class="step">
+      <h3 data-en="Add your files" data-zh="添加文件" data-de="Dateien hinzufügen">Add your files</h3>
+      <p data-en="Simply drag and drop your sensitive photos, videos and documents into the app."
+         data-zh="将敏感的照片、视频和文档直接拖放到应用中即可。"
+         data-de="Ziehe einfach deine sensiblen Fotos, Videos und Dokumente per Drag &amp; Drop in die App.">
+         Simply drag and drop your sensitive photos, videos and documents into the app.
+      </p>
+    </div>
+    <div class="step">
+      <h3 data-en="Backup your key" data-zh="备份密钥" data-de="Schlüssel sichern">Backup your key</h3>
+      <p data-en="Export your encryption key from settings and store it safely — e.g. in a password manager or offline storage."
+         data-zh="从设置中导出加密密钥并安全保存，例如密码管理器或离线存储。"
+         data-de="Exportiere deinen Verschlüsselungsschlüssel aus den Einstellungen und bewahre ihn sicher auf – z. B. in einem Passwortmanager oder Offline-Speicher.">
+         Export your encryption key from settings and store it safely — e.g. in a password manager or offline storage.
+      </p>
+    </div>
   </div>
 </section>
 
+<!-- ===================== PRIVACY ===================== -->
 <section id="privacy" class="wrap">
   <div class="split">
     <div>
-      <div class="eyebrow">YOUR DATA STAYS YOURS</div>
-      <h2 data-en="Private by design. Local by default." data-zh="以隐私为核心，默认本地处理。">Private by design. Local by default.</h2>
-      <p>EDA SecureVault is designed for local file protection. The app performs encryption and decryption on your Mac; it does not operate a cloud service for storing your vault contents.</p>
+      <div class="eyebrow" data-en="YOUR DATA STAYS YOURS" data-zh="你的数据属于你" data-de="DEINE DATEN GEHÖREN DIR">YOUR DATA STAYS YOURS</div>
+      <h2 data-en="Private by design. Local by default." data-zh="以隐私为核心，默认本地处理。" data-de="Privat by Design. Lokal by Default.">Private by design. Local by default.</h2>
+      <p data-en="EDA SecureVault is designed for local file protection. Encryption and decryption are performed locally in your device's memory; we do not operate a cloud service for storing your vault contents."
+         data-zh="EDA SecureVault 专为本地文件保护而设计。加密与解密均在设备本地内存中完成；我们不运营用于存储保险箱内容的云服务。"
+         data-de="EDA SecureVault ist für lokalen Dateischutz konzipiert. Ver- und Entschlüsselung erfolgen lokal im Speicher deines Geräts; wir betreiben keinen Cloud-Dienst zur Speicherung deiner Tresorinhalte.">
+         EDA SecureVault is designed for local file protection. Encryption and decryption are performed locally in your device's memory; we do not operate a cloud service for storing your vault contents.
+      </p>
       <ul class="list">
-        <li>Files are encrypted on your Mac</li>
-        <li>No account or cloud storage required</li>
-        <li>Vault file can be stored on a local or external drive</li>
-        <li>Keep a safe backup of your password and exported key</li>
+        <li data-en="All encryption and decryption operations are performed locally in your device's memory."
+            data-zh="所有加密与解密操作均在设备本地内存中执行。"
+            data-de="Alle Ver- und Entschlüsselungsvorgänge erfolgen lokal im Speicher deines Geräts.">
+            All encryption and decryption operations are performed locally in your device's memory.
+        </li>
+        <li data-en="We do not collect, transmit, or store any of your files, passwords, or encryption keys."
+            data-zh="我们不收集、传输或存储你的文件、密码或加密密钥。"
+            data-de="Wir sammeln, übertragen oder speichern weder deine Dateien noch Passwörter oder Verschlüsselungsschlüssel.">
+            We do not collect, transmit, or store any of your files, passwords, or encryption keys.
+        </li>
+        <li data-en="We have no servers that process user data."
+            data-zh="我们没有处理用户数据的服务器。"
+            data-de="Wir haben keine Server, die Benutzerdaten verarbeiten.">
+            We have no servers that process user data.
+        </li>
+        <li data-en="Your vault file can be stored on a local drive, external drive, or even a cloud service — the contents remain encrypted and private."
+            data-zh="保险箱文件可保存在本地磁盘、外置磁盘，甚至云服务上——内容始终加密且私密。"
+            data-de="Deine Tresordatei kann auf einem lokalen Laufwerk, einem externen Laufwerk oder sogar einem Cloud-Dienst gespeichert werden – die Inhalte bleiben verschlüsselt und privat.">
+            Your vault file can be stored on a local drive, external drive, or even a cloud service — the contents remain encrypted and private.
+        </li>
+        <li data-en="Multi-factor protection: accessing your data requires the vault file + user password + (optionally) the backup key."
+            data-zh="多重保护：访问数据需要保险箱文件 + 用户密码 +（可选）备份密钥。"
+            data-de="Mehrfachschutz: Der Zugriff auf deine Daten erfordert die Tresordatei + Benutzerpasswort + (optional) den Backup-Schlüssel.">
+            Multi-factor protection: accessing your data requires the vault file + user password + (optionally) the backup key.
+        </li>
       </ul>
     </div>
     <div class="callout">
-      <h3>Important: keep your recovery information safe</h3>
-      <p>Your password and exported key backup are important to restoring access. If you lose the required credentials, your encrypted data may be permanently inaccessible. Always keep independent backups.</p>
-      <a href="support.html" class="btn secondary">Read support &amp; recovery guidance</a>
+      <h3 data-en="Important: keep your recovery information safe" data-zh="重要：请妥善保管恢复信息" data-de="Wichtig: Bewahre deine Wiederherstellungsinformationen sicher auf">Important: keep your recovery information safe</h3>
+      <p data-en="Your password and exported key backup are essential to restoring access. We do not store your password. If you lose the required credentials, your encrypted data may be permanently inaccessible. Always keep independent backups."
+         data-zh="密码与导出的密钥备份是恢复访问所必需的。我们不存储你的密码。若丢失所需凭据，加密数据可能永久无法访问。请务必保留独立备份。"
+         data-de="Dein Passwort und das exportierte Schlüssel-Backup sind für die Wiederherstellung des Zugriffs unerlässlich. Wir speichern dein Passwort nicht. Bei Verlust der erforderlichen Zugangsdaten können deine verschlüsselten Daten dauerhaft unzugänglich sein. Bewahre stets unabhängige Backups auf.">
+         Your password and exported key backup are essential to restoring access. We do not store your password. If you lose the required credentials, your encrypted data may be permanently inaccessible. Always keep independent backups.
+      </p>
+      <a href="support.html" class="btn secondary" data-en="Read support &amp; recovery guidance" data-zh="查看支持与恢复指南" data-de="Support &amp; Wiederherstellungsanleitung lesen">Read support &amp; recovery guidance</a>
     </div>
   </div>
 </section>
 
+<!-- ===================== FAQ ===================== -->
 <section id="faq" class="wrap">
   <div class="sectionhead">
-    <h2>Frequently asked questions</h2>
-    <p>Clear answers before you protect your files.</p>
+    <h2 data-en="Frequently asked questions" data-zh="常见问题" data-de="Häufig gestellte Fragen">Frequently asked questions</h2>
+    <p data-en="Clear answers before you protect your files." data-zh="在保护文件之前，先了解清楚。" data-de="Klare Antworten, bevor du deine Dateien schützt.">
+      Clear answers before you protect your files.
+    </p>
   </div>
   <div class="faq">
     <details>
-      <summary>Are my files uploaded to a server?</summary>
-      <p>No. The app is designed to perform encryption and decryption locally on your Mac. EDA SecureVault does not provide a server that stores your vault contents.</p>
+      <summary data-en="Are my files uploaded to a server?" data-zh="我的文件会被上传到服务器吗？" data-de="Werden meine Dateien auf einen Server hochgeladen?">Are my files uploaded to a server?</summary>
+      <p data-en="No. All encryption and decryption are performed locally on your Mac. EDA SecureVault does not provide a server that stores your vault contents, and we do not collect, transmit, or store any of your files, passwords, or encryption keys."
+         data-zh="不会。所有加密与解密均在 Mac 本地完成。EDA SecureVault 不提供存储保险箱内容的服务器，我们不收集、传输或存储你的文件、密码或加密密钥。"
+         data-de="Nein. Alle Ver- und Entschlüsselung erfolgt lokal auf deinem Mac. EDA SecureVault betreibt keinen Server, der deine Tresorinhalte speichert, und wir sammeln, übertragen oder speichern weder deine Dateien noch Passwörter oder Verschlüsselungsschlüssel.">
+         No. All encryption and decryption are performed locally on your Mac. EDA SecureVault does not provide a server that stores your vault contents, and we do not collect, transmit, or store any of your files, passwords, or encryption keys.
+      </p>
     </details>
     <details>
-      <summary>What happens if I forget my password?</summary>
-      <p>Your password is essential to decrypt your data. If you lose the required password and recovery material, your data may be permanently inaccessible. Keep your password and exported key backup in separate safe locations.</p>
+      <summary data-en="What happens if I forget my password?" data-zh="如果我忘记密码会怎样？" data-de="Was passiert, wenn ich mein Passwort vergesse?">What happens if I forget my password?</summary>
+      <p data-en="Your data cannot be recovered. We use true end-to-end encryption; the password is the only key to decrypt your data. We do not store your password, so if it is lost, the data is permanently inaccessible. Please remember your password and back up your encryption key."
+         data-zh="数据将无法恢复。我们采用真正的端到端加密，密码是解密数据的唯一钥匙。我们不存储你的密码，一旦丢失，数据将永久无法访问。请牢记密码并备份加密密钥。"
+         data-de="Deine Daten können nicht wiederhergestellt werden. Wir nutzen echte Ende-zu-Ende-Verschlüsselung; das Passwort ist der einzige Schlüssel zum Entschlüsseln. Wir speichern dein Passwort nicht – bei Verlust sind die Daten dauerhaft unzugänglich. Merke dir dein Passwort und sichere deinen Verschlüsselungsschlüssel.">
+         Your data cannot be recovered. We use true end-to-end encryption; the password is the only key to decrypt your data. We do not store your password, so if it is lost, the data is permanently inaccessible. Please remember your password and back up your encryption key.
+      </p>
     </details>
     <details>
-      <summary>Can I use my vault on another Mac?</summary>
-      <p>Yes. Copy the .eda vault file to the other Mac, install EDA SecureVault, and follow the in-app restore process using your exported key backup and password.</p>
+      <summary data-en="Where are my encrypted files stored?" data-zh="我的加密文件存储在哪里？" data-de="Wo werden meine verschlüsselten Dateien gespeichert?">Where are my encrypted files stored?</summary>
+      <p data-en="All files are securely stored within your single .eda vault file. You can place this file on your local drive, an external drive, or a cloud service such as iCloud Drive or Dropbox. Even if your cloud provider is compromised, the contents of your vault remain private."
+         data-zh="所有文件都安全地存储在一个 .eda 保险箱文件中。你可以将该文件放在本地磁盘、外置磁盘，或 iCloud Drive、Dropbox 等云服务上。即使云服务提供商被入侵，保险箱内容依然私密。"
+         data-de="Alle Dateien werden sicher in deiner einzelnen .eda-Tresordatei gespeichert. Du kannst diese Datei auf deinem lokalen Laufwerk, einem externen Laufwerk oder einem Cloud-Dienst wie iCloud Drive oder Dropbox ablegen. Selbst wenn dein Cloud-Anbieter kompromittiert wird, bleiben die Inhalte deines Tresors privat.">
+         All files are securely stored within your single .eda vault file. You can place this file on your local drive, an external drive, or a cloud service such as iCloud Drive or Dropbox. Even if your cloud provider is compromised, the contents of your vault remain private.
+      </p>
     </details>
     <details>
-      <summary>Is there a subscription?</summary>
-      <p>No. EDA SecureVault is offered as a one-time purchase through the Mac App Store. Check your local App Store for current pricing.</p>
+      <summary data-en="How do I restore my vault on a new Mac?" data-zh="如何在新 Mac 上恢复保险箱？" data-de="Wie stelle ich meinen Tresor auf einem neuen Mac wieder her?">How do I restore my vault on a new Mac?</summary>
+      <p data-en="1. Install EDA SecureVault on your new Mac. 2. Copy your .eda vault file to the new computer. 3. Use the &quot;Restore from Key&quot; feature, import your backup key file, and enter your password to mount the vault."
+         data-zh="1. 在新 Mac 上安装 EDA SecureVault。2. 将 .eda 保险箱文件复制到新电脑。3. 使用“从密钥恢复”功能，导入备份密钥文件并输入密码即可挂载保险箱。"
+         data-de="1. Installiere EDA SecureVault auf deinem neuen Mac. 2. Kopiere deine .eda-Tresordatei auf den neuen Computer. 3. Nutze die Funktion „Aus Schlüssel wiederherstellen“, importiere deine Backup-Schlüsseldatei und gib dein Passwort ein, um den Tresor einzubinden.">
+         1. Install EDA SecureVault on your new Mac. 2. Copy your .eda vault file to the new computer. 3. Use the "Restore from Key" feature, import your backup key file, and enter your password to mount the vault.
+      </p>
     </details>
     <details>
-      <summary>Where can I get help?</summary>
-      <p>Email <a href="mailto:wangchao1abc@163.com">wangchao1abc@163.com</a> and include your macOS version and a description of the issue. Do not email your password, vault file or encryption key.</p>
+      <summary data-en="Is this a subscription service?" data-zh="这是订阅服务吗？" data-de="Ist das ein Abo-Dienst?">Is this a subscription service?</summary>
+      <p data-en="No! We dislike tedious subscriptions. EDA SecureVault is a one-time purchase. You pay once and own it for life."
+         data-zh="不是！我们不喜欢繁琐的订阅。EDA SecureVault 是一次购买，终身拥有。"
+         data-de="Nein! Wir mögen lästige Abos nicht. EDA SecureVault ist ein Einmalkauf. Einmal zahlen und lebenslang nutzen.">
+         No! We dislike tedious subscriptions. EDA SecureVault is a one-time purchase. You pay once and own it for life.
+      </p>
+    </details>
+    <details>
+      <summary data-en="Where can I get help?" data-zh="在哪里可以获得帮助？" data-de="Wo bekomme ich Hilfe?">Where can I get help?</summary>
+      <p data-en="Email wangchao1abc@163.com and include your macOS version and a description of the issue. Do not email your password, vault file or encryption key."
+         data-zh="请发送邮件至 wangchao1abc@163.com，并附上你的 macOS 版本和问题描述。切勿通过邮件发送密码、保险箱文件或加密密钥。"
+         data-de="Schreibe eine E-Mail an wangchao1abc@163.com mit deiner macOS-Version und einer Beschreibung des Problems. Sende niemals dein Passwort, deine Tresordatei oder deinen Verschlüsselungsschlüssel per E-Mail.">
+         Email wangchao1abc@163.com and include your macOS version and a description of the issue. Do not email your password, vault file or encryption key.
+      </p>
     </details>
   </div>
 </section>
 
+<!-- ===================== CTA ===================== -->
 <section class="wrap">
   <div class="callout" style="text-align:center">
-    <h3>Take control of your private files.</h3>
-    <p>Protect your personal photos, videos and documents on your Mac.</p>
-    <a class="btn primary" href="https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12" target="_blank" rel="noopener">View on the Mac App Store ↗</a>
+    <h3 data-en="Take control of your private files." data-zh="掌控你的私密文件。" data-de="Übernimm die Kontrolle über deine privaten Dateien.">Take control of your private files.</h3>
+    <p data-en="Protect your personal photos, videos and documents on your Mac."
+       data-zh="在 Mac 上保护你的个人照片、视频和文档。"
+       data-de="Schütze deine persönlichen Fotos, Videos und Dokumente auf deinem Mac.">
+      Protect your personal photos, videos and documents on your Mac.
+    </p>
+    <a class="btn primary" href="https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12" target="_blank" rel="noopener"
+       data-en="View on the Mac App Store ↗" data-zh="在 Mac App Store 查看 ↗" data-de="Im Mac App Store ansehen ↗">View on the Mac App Store ↗</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>© <span id="year"></span> EDA SecureVault. All rights reserved.</div>
+    <div>© <span id="year"></span> EDA SecureVault. <span data-en="All rights reserved." data-zh="保留所有权利。" data-de="Alle Rechte vorbehalten.">All rights reserved.</span></div>
     <div class="footlinks">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="support.html">Support</a>
+      <a href="privacy.html" data-en="Privacy Policy" data-zh="隐私政策" data-de="Datenschutzerklärung">Privacy Policy</a>
+      <a href="support.html" data-en="Support" data-zh="支持" data-de="Support">Support</a>
       <a href="https://github.com/303774813/EDA-SecureVault" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -269,23 +511,41 @@ footer{border-top:1px solid #ffffff16;padding:30px 0;color:var(--muted);font-siz
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const btn = document.getElementById('langBtn');
-let zh = false;
+/* 三语切换：en -> zh -> de -> en */
+const LANGS = ['en','zh','de'];
+const LABEL = { en:'中文', zh:'Deutsch', de:'English' };
+const HTML_LANG = { en:'en', zh:'zh-CN', de:'de' };
+const STORE_KEY = 'eda-lang';
 
-btn.addEventListener('click', () => {
-  zh = !zh;
-  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+let lang = localStorage.getItem(STORE_KEY) || 'en';
+if (!LANGS.includes(lang)) lang = 'en';
+
+const btn = document.getElementById('langBtn');
+
+function applyLang(l){
+  lang = l;
+  localStorage.setItem(STORE_KEY, l);
+  document.documentElement.lang = HTML_LANG[l];
 
   document.querySelectorAll('[data-en]').forEach(el => {
-    el.textContent = zh ? el.dataset.zh : el.dataset.en;
+    const v = el.dataset[l];
+    if (v !== undefined) el.textContent = v;
   });
 
   document.querySelectorAll('[data-en-html]').forEach(el => {
-    el.innerHTML = zh ? el.dataset.zhHtml : el.dataset.enHtml;
+    const v = el.dataset[l + 'Html'];
+    if (v !== undefined) el.innerHTML = v;
   });
 
-  btn.textContent = zh ? 'English' : '中文';
+  btn.textContent = LABEL[l];
+}
+
+btn.addEventListener('click', () => {
+  const i = LANGS.indexOf(lang);
+  applyLang(LANGS[(i + 1) % LANGS.length]);
 });
+
+applyLang(lang);
 </script>
 </body>
 </html>
