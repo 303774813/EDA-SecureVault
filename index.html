@@ -1,0 +1,291 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="EDA SecureVault protects your private files on Mac with local encryption.">
+<meta name="theme-color" content="#090e1b">
+<title>EDA SecureVault — Your Private Files, Protected</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#090e1b; --panel:#111a2d; --line:#25324a;
+  --text:#f4f7ff; --muted:#a9b5ca; --blue:#6ea8ff; --cyan:#76e2dc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(ellipse at 70% 0%,#1a2c4c 0,transparent 42%),var(--bg);
+  color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand img{width:38px;height:38px;object-fit:contain;border-radius:10px}
+.nav{display:flex;gap:26px;align-items:center;color:var(--muted);font-size:14px}
+.nav a:hover{color:white}
+.lang{background:#17243a;border:1px solid var(--line);color:white;padding:8px 10px;border-radius:9px;cursor:pointer}
+.hero{padding:94px 0 76px;display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#b9d5ff;background:#172b4c;border:1px solid #2b4a75;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.dot{width:7px;height:7px;background:#67dfbb;border-radius:50%}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.045em;margin:22px 0}
+h1 span{background:linear-gradient(100deg,#8dbaff,#82e5db);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);max-width:570px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;font-weight:700;transition:.2s}
+.primary{background:linear-gradient(110deg,#4288f5,#3973dc);box-shadow:0 12px 30px #2865cf40}
+.primary:hover{transform:translateY(-2px)}
+.secondary{border:1px solid var(--line);background:#ffffff08}
+.small{font-size:13px;color:var(--muted)}
+.visual{position:relative;min-height:370px;border:1px solid #314363;border-radius:26px;background:linear-gradient(145deg,#172844,#0d1526);padding:26px;box-shadow:0 35px 100px #0008;overflow:hidden}
+.visual:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#4288f533;filter:blur(55px);right:-60px;top:-60px}
+.window{position:relative;border:1px solid #ffffff20;background:#0b1220;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #0008}
+.bar{height:38px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;gap:6px;padding:0 13px}
+.bar i{width:8px;height:8px;border-radius:50%;background:#71809a}
+.app{display:grid;grid-template-columns:112px 1fr;min-height:260px}
+.side{padding:16px 10px;border-right:1px solid #ffffff14;color:#93a3bd;font-size:11px}
+.side b{display:block;color:#e7efff;margin:8px 0 18px}
+.side div{padding:7px 5px}
+.files{padding:20px}
+.files h3{margin:0 0 16px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#18263c;border:1px solid #2b3d59;border-radius:10px;padding:13px 8px;text-align:center;font-size:11px;color:#cbd7eb}
+.tile strong{display:block;font-size:23px;margin-bottom:7px}
+.locknote{position:absolute;right:24px;bottom:20px;background:#102d32;border:1px solid #2b6969;color:#9cf2dc;border-radius:12px;padding:9px 13px;font-size:12px}
+.trust{border-block:1px solid #ffffff14;padding:20px 0;color:#bdc9dc}
+.trustrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px}
+.trustrow span{display:flex;gap:8px;align-items:center}
+.check{color:var(--cyan);font-weight:900}
+section{padding:82px 0}
+.sectionhead{text-align:center;max-width:680px;margin:0 auto 42px}
+.sectionhead h2{font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-.03em;margin:0 0 14px}
+.sectionhead p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#131e33,#0e1728);border:1px solid var(--line);border-radius:18px;padding:24px}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#1b3558;color:#a9ceff;font-size:21px}
+.card h3{margin:16px 0 7px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.split h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-.03em}
+.split p{color:var(--muted)}
+.list{padding:0;list-style:none}
+.list li{padding:9px 0;color:#d4deed}
+.list li:before{content:"✓";color:var(--cyan);margin-right:12px;font-weight:800}
+.callout{border:1px solid #2b496d;background:linear-gradient(120deg,#142b49,#10202f);padding:30px;border-radius:20px}
+.callout h3{font-size:24px;margin:0 0 8px}
+.callout p{color:var(--muted);margin:0 0 18px}
+.faq{max-width:790px;margin:auto}
+.faq details{border-bottom:1px solid var(--line);padding:18px 2px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid #ffffff16;padding:30px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footlinks{display:flex;gap:20px}
+@media(max-width:800px){
+ .hero,.split{grid-template-columns:1fr}
+ .hero{padding:62px 0}
+ .visual{min-height:330px}
+ .grid{grid-template-columns:1fr 1fr}
+ .nav{gap:12px}
+}
+@media(max-width:520px){
+ .wrap{width:min(100% - 28px,1120px)}
+ header{height:66px}
+ .nav a{display:none}
+ .hero{gap:30px}
+ .grid{grid-template-columns:1fr}
+ .app{grid-template-columns:82px 1fr}
+ .tiles{grid-template-columns:repeat(2,1fr)}
+ .visual{padding:14px}
+ .locknote{right:12px;bottom:12px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#">
+    <img src="logo.png" alt="EDA SecureVault logo">
+    <span>EDA SecureVault</span>
+  </a>
+  <nav class="nav">
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+    <a href="support.html">Support</a>
+    <button class="lang" id="langBtn" type="button">中文</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span data-en="PRIVATE FILE VAULT FOR MAC" data-zh="专为 Mac 打造的私密文件保险箱">PRIVATE FILE VAULT FOR MAC</span>
+    </div>
+    <h1 data-en-html="Your private files.<br><span>Protected locally.</span>" data-zh-html="你的私密文件，<br><span>只在本机安全保存。</span>">
+      Your private files.<br><span>Protected locally.</span>
+    </h1>
+    <p class="lead"
+       data-en="Protect photos, videos, audio and documents with AES-256 encryption on your Mac. Keep control of your files — without uploading them to our servers."
+       data-zh="在 Mac 本地使用 AES-256 加密保护照片、视频、音频和文档。文件由你掌控，无需上传到我们的服务器。">
+      Protect photos, videos, audio and documents with AES-256 encryption on your Mac. Keep control of your files — without uploading them to our servers.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12" target="_blank" rel="noopener"
+         data-en="Download on the Mac App Store ↗" data-zh="前往 Mac App Store 下载 ↗">Download on the Mac App Store ↗</a>
+      <a class="btn secondary" href="#features" data-en="Explore features" data-zh="了解功能">Explore features</a>
+    </div>
+    <div class="small" data-en="One-time purchase · No subscription · macOS app" data-zh="一次购买 · 无订阅 · macOS 应用">
+      One-time purchase · No subscription · macOS app
+    </div>
+  </div>
+
+  <div class="visual" aria-label="Illustrative SecureVault app interface">
+    <div class="window">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="app">
+        <aside class="side">
+          <b>SecureVault</b>
+          <div>▣ All Files</div><div>▧ Photos</div><div>▶ Videos</div>
+          <div>▤ Documents</div><div>☆ Favorites</div>
+        </aside>
+        <div class="files">
+          <h3>My Private Vault</h3>
+          <div class="tiles">
+            <div class="tile"><strong>▧</strong>Photos</div>
+            <div class="tile"><strong>▶</strong>Videos</div>
+            <div class="tile"><strong>▤</strong>Documents</div>
+            <div class="tile"><strong>♫</strong>Audio</div>
+            <div class="tile"><strong>⌕</strong>Search</div>
+            <div class="tile"><strong>⌑</strong>Vaults</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="locknote">✦ AES-256 encrypted</div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trustrow">
+    <span><b class="check">✓</b> Local encryption</span>
+    <span><b class="check">✓</b> No cloud upload by the app</span>
+    <span><b class="check">✓</b> Multiple vaults</span>
+    <span><b class="check">✓</b> No subscription</span>
+  </div>
+</div>
+
+<section id="features" class="wrap">
+  <div class="sectionhead">
+    <h2 data-en="Security without getting in your way" data-zh="安全保护，也可以简单顺手">Security without getting in your way</h2>
+    <p data-en="A private place for the files that matter, with convenient tools to browse and organize your encrypted content."
+       data-zh="为重要文件提供私密空间，同时方便地浏览、整理加密内容。">
+      A private place for the files that matter, with convenient tools to browse and organize your encrypted content.
+    </p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="icon">🔐</div><h3>AES-256 encryption</h3><p>Encrypt files locally on your Mac. Your files, passwords and keys are not uploaded to our servers.</p></article>
+    <article class="card"><div class="icon">▧</div><h3>Preview photos</h3><p>Browse image thumbnails and preview images inside your vault without manually exporting each file.</p></article>
+    <article class="card"><div class="icon">▶</div><h3>Play encrypted media</h3><p>Conveniently preview supported audio and video formats from your encrypted collection.</p></article>
+    <article class="card"><div class="icon">▤</div><h3>Organize your files</h3><p>Use notes, tags and metadata to keep your private content organized and easy to find.</p></article>
+    <article class="card"><div class="icon">▣</div><h3>Multiple vaults</h3><p>Create separate vault files for different collections, projects or purposes.</p></article>
+    <article class="card"><div class="icon">↗</div><h3>Key backup &amp; restore</h3><p>Export an encrypted key backup and use it with your password to restore access on another Mac.</p></article>
+  </div>
+</section>
+
+<section id="privacy" class="wrap">
+  <div class="split">
+    <div>
+      <div class="eyebrow">YOUR DATA STAYS YOURS</div>
+      <h2 data-en="Private by design. Local by default." data-zh="以隐私为核心，默认本地处理。">Private by design. Local by default.</h2>
+      <p>EDA SecureVault is designed for local file protection. The app performs encryption and decryption on your Mac; it does not operate a cloud service for storing your vault contents.</p>
+      <ul class="list">
+        <li>Files are encrypted on your Mac</li>
+        <li>No account or cloud storage required</li>
+        <li>Vault file can be stored on a local or external drive</li>
+        <li>Keep a safe backup of your password and exported key</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <h3>Important: keep your recovery information safe</h3>
+      <p>Your password and exported key backup are important to restoring access. If you lose the required credentials, your encrypted data may be permanently inaccessible. Always keep independent backups.</p>
+      <a href="support.html" class="btn secondary">Read support &amp; recovery guidance</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="sectionhead">
+    <h2>Frequently asked questions</h2>
+    <p>Clear answers before you protect your files.</p>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>Are my files uploaded to a server?</summary>
+      <p>No. The app is designed to perform encryption and decryption locally on your Mac. EDA SecureVault does not provide a server that stores your vault contents.</p>
+    </details>
+    <details>
+      <summary>What happens if I forget my password?</summary>
+      <p>Your password is essential to decrypt your data. If you lose the required password and recovery material, your data may be permanently inaccessible. Keep your password and exported key backup in separate safe locations.</p>
+    </details>
+    <details>
+      <summary>Can I use my vault on another Mac?</summary>
+      <p>Yes. Copy the .eda vault file to the other Mac, install EDA SecureVault, and follow the in-app restore process using your exported key backup and password.</p>
+    </details>
+    <details>
+      <summary>Is there a subscription?</summary>
+      <p>No. EDA SecureVault is offered as a one-time purchase through the Mac App Store. Check your local App Store for current pricing.</p>
+    </details>
+    <details>
+      <summary>Where can I get help?</summary>
+      <p>Email <a href="mailto:wangchao1abc@163.com">wangchao1abc@163.com</a> and include your macOS version and a description of the issue. Do not email your password, vault file or encryption key.</p>
+    </details>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="callout" style="text-align:center">
+    <h3>Take control of your private files.</h3>
+    <p>Protect your personal photos, videos and documents on your Mac.</p>
+    <a class="btn primary" href="https://apps.apple.com/cn/app/eda-securevault/id6446857256?mt=12" target="_blank" rel="noopener">View on the Mac App Store ↗</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> EDA SecureVault. All rights reserved.</div>
+    <div class="footlinks">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/303774813/EDA-SecureVault" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const btn = document.getElementById('langBtn');
+let zh = false;
+
+btn.addEventListener('click', () => {
+  zh = !zh;
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = zh ? el.dataset.zh : el.dataset.en;
+  });
+
+  document.querySelectorAll('[data-en-html]').forEach(el => {
+    el.innerHTML = zh ? el.dataset.zhHtml : el.dataset.enHtml;
+  });
+
+  btn.textContent = zh ? 'English' : '中文';
+});
+</script>
+</body>
+</html>
